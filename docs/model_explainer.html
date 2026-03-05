@@ -31,43 +31,89 @@
         var(--bg);
       line-height: 1.5;
     }
-    .wrap { width: min(1120px, 92vw); margin: 24px auto 60px; }
+
+    .layout {
+      width: min(1240px, 95vw);
+      margin: 22px auto 48px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .leftnav {
+      position: sticky;
+      top: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .brand {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .navgroup {
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .navgroup h2 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .leftnav a {
+      display: block;
+      text-decoration: none;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-weight: 600;
+      background: #f8fbf8;
+    }
+
+    .leftnav a:hover {
+      border-color: #9abca8;
+      background: #eff7ef;
+    }
+
+    .maincol { min-width: 0; }
+
     .hero, .section, .card {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
       box-shadow: var(--shadow);
     }
-    .hero { padding: 24px; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.55rem, 2.5vw, 2.25rem); }
-    .sub { margin: 0; color: var(--muted); max-width: 78ch; }
-    .topnav {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .topnav a {
-      text-decoration: none;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 12px;
-      color: var(--ink);
-      font-weight: 700;
-      background: #fff;
-    }
-    .topnav a:hover { border-color: #9abca8; }
-    .section { margin-top: 16px; padding: 18px; }
-    .section h2 { margin: 0 0 8px; font-size: 1.35rem; }
+
+    .hero { padding: 22px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    .sub { margin: 0; color: var(--muted); max-width: 80ch; }
+
+    .section { margin-top: 14px; padding: 16px; }
+    .section h2 { margin: 0 0 8px; font-size: 1.3rem; }
     .desc { margin: 0 0 12px; color: var(--muted); }
+
     .cards { display: grid; gap: 10px; }
-    .card { padding: 14px; }
+    .card { padding: 12px; }
+
     .row {
       display: flex;
       align-items: baseline;
       gap: 10px;
       margin-bottom: 6px;
     }
+
     .idx {
       width: 28px;
       height: 28px;
@@ -80,12 +126,21 @@
       font-size: 0.9rem;
       flex: 0 0 28px;
     }
+
     .i-a { background: var(--a); }
     .i-b { background: var(--b); }
     .i-c { background: var(--c); }
     .i-ok { background: var(--ok); }
-    .title { margin: 0; font-size: 1.05rem; }
+
+    .title { margin: 0; font-size: 1.03rem; }
     p { margin: 6px 0 0; }
+
+    .mini {
+      margin-top: 8px;
+      padding-left: 18px;
+      color: #2d3b30;
+    }
+
     .code {
       margin-top: 8px;
       padding: 10px 12px;
@@ -97,171 +152,235 @@
       font-size: 0.86rem;
       white-space: pre-wrap;
     }
+
     .qa details {
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 10px 12px;
       background: #fff;
     }
+
     .qa details + details { margin-top: 8px; }
-    .qa summary {
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .qa summary { cursor: pointer; font-weight: 700; }
     .qa .ans { margin-top: 8px; color: #263428; }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+        width: min(1080px, 94vw);
+      }
+      .leftnav {
+        position: static;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <h1>How These Two Models Work</h1>
-      <p class="sub">
-        This page explains your <strong>spaCy NER model</strong> and your
-        <strong>BERT-family classifier flows</strong> in full top-to-bottom cards.
-        It also includes training workflow and practical interview Q&A.
-      </p>
-      <nav class="topnav">
-        <a href="./index.html">Docs Home</a>
+  <main class="layout">
+    <aside class="leftnav" aria-label="Page navigation">
+      <h2 class="brand">Model Explainer</h2>
+      <a href="./index.html">Docs Home</a>
+
+      <div class="navgroup">
+        <h2>Core Sections</h2>
         <a href="#spacy">spaCy NER Flow</a>
         <a href="#bert">BERT-family Flow</a>
         <a href="#training">Training Flow</a>
         <a href="#interview">Interview Q&A</a>
-      </nav>
-    </section>
+      </div>
 
-    <section id="spacy" class="section">
-      <h2>spaCy NER Flow</h2>
-      <p class="desc">Your current model is a custom spaCy pipeline: <code>tok2vec -> ner</code>.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="row"><span class="idx i-a">1</span><h3 class="title">Input Text -> Doc</h3></div>
-          <p>Text is passed to <code>nlp(text)</code> to create a <code>Doc</code> container.</p>
-          <pre class="code">doc = nlp("John visited City Hospital on Tuesday.")</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-a">2</span><h3 class="title">Tokenization</h3></div>
-          <p>Tokenizer splits text into tokens and keeps offsets (critical for entity spans).</p>
-          <pre class="code">for t in doc:
+      <div class="navgroup">
+        <h2>spaCy Steps</h2>
+        <a href="#spacy-1">1. Text Intake</a>
+        <a href="#spacy-3">3. Tokenization</a>
+        <a href="#spacy-6">6. Entity Span Assembly</a>
+        <a href="#spacy-8">8. Output Objects</a>
+      </div>
+
+      <div class="navgroup">
+        <h2>BERT Steps</h2>
+        <a href="#bert-1">1. Normalize Input</a>
+        <a href="#bert-4">4. Encoder Forward</a>
+        <a href="#bert-7">7. Logits and Softmax</a>
+        <a href="#bert-9">9. Ranked Labels</a>
+      </div>
+    </aside>
+
+    <section class="maincol">
+      <section class="hero">
+        <h1>How These Two Models Work</h1>
+        <p class="sub">
+          This page explains your <strong>spaCy NER model</strong> and your <strong>BERT-family classifier flows</strong>
+          with explicit intermediate stages so each transition is visible.
+          All Q&A sections are expanded by default to reduce extra clicks.
+        </p>
+      </section>
+
+      <section id="spacy" class="section">
+        <h2>spaCy NER Flow</h2>
+        <p class="desc">Your current model is a custom spaCy pipeline: <code>tok2vec -> ner</code>.</p>
+        <div class="cards">
+          <article id="spacy-1" class="card">
+            <div class="row"><span class="idx i-a">1</span><h3 class="title">Text Intake</h3></div>
+            <p>The raw string is passed into <code>nlp(text)</code> and wrapped into a Doc object.</p>
+            <ul class="mini">
+              <li>Input text is accepted exactly as typed.</li>
+              <li>Language-specific tokenizer rules are selected.</li>
+            </ul>
+          </article>
+
+          <article id="spacy-2" class="card">
+            <div class="row"><span class="idx i-a">2</span><h3 class="title">Doc Container Initialization</h3></div>
+            <p>spaCy allocates token storage, offsets, lexical references, and extension slots before inference.</p>
+          </article>
+
+          <article id="spacy-3" class="card">
+            <div class="row"><span class="idx i-a">3</span><h3 class="title">Tokenization</h3></div>
+            <p>Tokenizer splits input into tokens while preserving character offsets.</p>
+            <pre class="code">for t in doc:
     print(t.i, t.text, t.idx)</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-b">3</span><h3 class="title">tok2vec Vectorization</h3></div>
-          <p>The <code>tok2vec</code> component creates contextual token vectors used by NER.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-c">4</span><h3 class="title">Transition-based NER Decisions</h3></div>
-          <p>NER predicts actions that build spans and assign labels (e.g., PERSON, HOSPITAL).</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-ok">5</span><h3 class="title">Entity Output</h3></div>
-          <p>Final entities are available in <code>doc.ents</code> with text, label, and char offsets.</p>
-          <pre class="code">for ent in doc.ents:
+          </article>
+
+          <article id="spacy-4" class="card">
+            <div class="row"><span class="idx i-b">4</span><h3 class="title">Lexical Feature Binding</h3></div>
+            <p>Each token is linked with vocab features used by downstream components.</p>
+          </article>
+
+          <article id="spacy-5" class="card">
+            <div class="row"><span class="idx i-b">5</span><h3 class="title">tok2vec Contextual Vectors</h3></div>
+            <p><code>tok2vec</code> builds dense vector representations that encode context around each token.</p>
+          </article>
+
+          <article id="spacy-6" class="card">
+            <div class="row"><span class="idx i-c">6</span><h3 class="title">Entity Span Assembly</h3></div>
+            <p>The NER transition system predicts actions that open, continue, and close entity spans.</p>
+            <ul class="mini">
+              <li>Step decisions are sequence-dependent.</li>
+              <li>Labels are attached only when span boundaries stabilize.</li>
+            </ul>
+          </article>
+
+          <article id="spacy-7" class="card">
+            <div class="row"><span class="idx i-c">7</span><h3 class="title">Conflict Resolution</h3></div>
+            <p>Invalid or overlapping spans are filtered based on model constraints and decoding logic.</p>
+          </article>
+
+          <article id="spacy-8" class="card">
+            <div class="row"><span class="idx i-ok">8</span><h3 class="title">Entity Output Objects</h3></div>
+            <p>Final spans appear in <code>doc.ents</code> with text, label, and char boundaries.</p>
+            <pre class="code">for ent in doc.ents:
     print(ent.text, ent.label_, ent.start_char, ent.end_char)</pre>
-        </article>
-      </div>
-    </section>
+          </article>
+        </div>
+      </section>
 
-    <section id="bert" class="section">
-      <h2>BERT-family Classification Flow</h2>
-      <p class="desc">Covers your zero-shot MNLI flow and your local E5-based classifier flow.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="row"><span class="idx i-a">1</span><h3 class="title">Tokenize Input</h3></div>
-          <p>Input text is converted to token IDs and attention mask.</p>
-          <pre class="code">encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-b">2</span><h3 class="title">Encoder Forward Pass</h3></div>
-          <p>Transformer encoder builds contextual hidden states for each token.</p>
-          <pre class="code">outputs = encoder(input_ids=..., attention_mask=...)</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-b">3</span><h3 class="title">Pooling / Representation</h3></div>
-          <p>Local classifier uses masked mean pooling; zero-shot mode compares entailment/contradiction signals.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-c">4</span><h3 class="title">Scoring + Softmax</h3></div>
-          <p>Classification head logits are transformed to probabilities with softmax.</p>
-          <pre class="code">probs = torch.softmax(logits, dim=-1)</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-ok">5</span><h3 class="title">Final Label</h3></div>
-          <p>Highest probability class is selected and mapped to a readable label.</p>
-        </article>
-      </div>
-    </section>
+      <section id="bert" class="section">
+        <h2>BERT-family Classification Flow</h2>
+        <p class="desc">Covers your zero-shot MNLI style path and your local E5-based classifier path.</p>
+        <div class="cards">
+          <article id="bert-1" class="card">
+            <div class="row"><span class="idx i-a">1</span><h3 class="title">Normalize Input Text</h3></div>
+            <p>Input text is accepted, optionally prefixed (for E5), and prepared for tokenization.</p>
+          </article>
 
-    <section id="training" class="section">
-      <h2>How Training Works (Your App)</h2>
-      <p class="desc">This matches your Streamlit training page for E5 + classification head.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="row"><span class="idx i-a">1</span><h3 class="title">Load CSV</h3></div>
-          <p>Upload CSV with text + label columns. Rows are cleaned and labels are mapped to class IDs.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-a">2</span><h3 class="title">Encode Inputs</h3></div>
-          <p>Texts are prefixed (<code>query:</code>) and tokenized for E5.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-b">3</span><h3 class="title">Build Model</h3></div>
-          <p>Backbone: <code>intfloat/multilingual-e5-small</code>, plus dropout and linear classifier head.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-c">4</span><h3 class="title">Train Loop</h3></div>
-          <p>For each batch: forward -> cross entropy loss -> backprop -> optimizer step.</p>
-          <pre class="code">loss = CrossEntropy(logits, labels)
+          <article id="bert-2" class="card">
+            <div class="row"><span class="idx i-a">2</span><h3 class="title">Tokenization to IDs</h3></div>
+            <p>Tokenizer converts text to token IDs and builds attention masks.</p>
+          </article>
+
+          <article id="bert-3" class="card">
+            <div class="row"><span class="idx i-a">3</span><h3 class="title">Truncation and Length Control</h3></div>
+            <p>Sequences longer than <code>max_length</code> are truncated so tensor shapes remain valid.</p>
+            <pre class="code">encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)</pre>
+          </article>
+
+          <article id="bert-4" class="card">
+            <div class="row"><span class="idx i-b">4</span><h3 class="title">Encoder Forward Pass</h3></div>
+            <p>The transformer encoder creates contextual hidden states for each token position.</p>
+          </article>
+
+          <article id="bert-5" class="card">
+            <div class="row"><span class="idx i-b">5</span><h3 class="title">Masked Mean Pooling</h3></div>
+            <p>For your local model, token vectors are averaged with attention mask weighting.</p>
+          </article>
+
+          <article id="bert-6" class="card">
+            <div class="row"><span class="idx i-c">6</span><h3 class="title">Linear Classification Head</h3></div>
+            <p>Pooled embedding is fed to a linear layer to produce one score (logit) per class.</p>
+          </article>
+
+          <article id="bert-7" class="card">
+            <div class="row"><span class="idx i-c">7</span><h3 class="title">Logits to Probabilities</h3></div>
+            <p>Softmax converts logits into normalized class probabilities.</p>
+            <pre class="code">probs = torch.softmax(logits, dim=-1)</pre>
+          </article>
+
+          <article id="bert-8" class="card">
+            <div class="row"><span class="idx i-c">8</span><h3 class="title">Top-Class Selection</h3></div>
+            <p><code>argmax</code> picks the index with highest probability as the predicted class.</p>
+          </article>
+
+          <article id="bert-9" class="card">
+            <div class="row"><span class="idx i-ok">9</span><h3 class="title">Label Mapping and Ranking</h3></div>
+            <p>Class index is mapped to a readable label and sorted top-k candidates are reported.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="training" class="section">
+        <h2>How Training Works (Your App)</h2>
+        <p class="desc">Detailed stages for E5 backbone + task-specific classification head training.</p>
+        <div class="cards">
+          <article class="card"><div class="row"><span class="idx i-a">1</span><h3 class="title">Load and Validate CSV</h3></div><p>Read text/label columns, drop empty rows, and ensure enough class frequency.</p></article>
+          <article class="card"><div class="row"><span class="idx i-a">2</span><h3 class="title">Label Encoding</h3></div><p>Map string labels to integer class IDs and persist mapping.</p></article>
+          <article class="card"><div class="row"><span class="idx i-b">3</span><h3 class="title">Train/Validation Split</h3></div><p>Split samples to monitor generalization and detect overfit.</p></article>
+          <article class="card"><div class="row"><span class="idx i-b">4</span><h3 class="title">Batch Tokenization</h3></div><p>Tokenize batched texts with truncation/padding to build tensors.</p></article>
+          <article class="card"><div class="row"><span class="idx i-c">5</span><h3 class="title">Forward + Loss</h3></div><p>Compute logits and cross-entropy loss against class IDs.</p><pre class="code">loss = CrossEntropy(logits, labels)
 loss.backward()
-optimizer.step()</pre>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-c">5</span><h3 class="title">Validation + Metrics</h3></div>
-          <p>Each epoch records <code>train_loss</code>, <code>train_acc</code>, <code>val_loss</code>, <code>val_acc</code>.</p>
-        </article>
-        <article class="card">
-          <div class="row"><span class="idx i-ok">6</span><h3 class="title">Save Artifacts</h3></div>
-          <p>Model weights, tokenizer, and metadata are saved under <code>trained_models/e5_classifier_*</code>.</p>
-        </article>
-      </div>
-    </section>
+optimizer.step()</pre></article>
+          <article class="card"><div class="row"><span class="idx i-c">6</span><h3 class="title">Validation Epoch</h3></div><p>Run model without gradients, collect val loss/accuracy.</p></article>
+          <article class="card"><div class="row"><span class="idx i-ok">7</span><h3 class="title">Save Artifacts</h3></div><p>Persist model weights, tokenizer, and metadata under <code>trained_models/e5_classifier_*</code>.</p></article>
+        </div>
+      </section>
 
-    <section id="interview" class="section">
-      <h2>Interview Q&A (Common)</h2>
-      <p class="desc">Expanded practical questions for spaCy + BERT + deployment.</p>
-      <div class="qa">
-        <details>
-          <summary>What is the difference between spaCy Doc / Token / Span?</summary>
-          <div class="ans">Doc is whole text, Token is one token, Span is a slice of Doc tokens.</div>
-        </details>
-        <details>
-          <summary>How does spaCy NER training data look?</summary>
-          <div class="ans">Each sample has text + entity tuples: (start_char, end_char, label).</div>
-        </details>
-        <details>
-          <summary>How does BERT make a classification decision?</summary>
-          <div class="ans">Encoder creates contextual representations, head outputs logits, softmax gives probabilities, argmax picks class.</div>
-        </details>
-        <details>
-          <summary>What is zero-shot classification?</summary>
-          <div class="ans">Model compares text against label hypotheses without task-specific retraining on those exact labels.</div>
-        </details>
-        <details>
-          <summary>Why use cosine similarity for embeddings?</summary>
-          <div class="ans">It compares direction/semantic closeness and is scale-independent after normalization.</div>
-        </details>
-        <details>
-          <summary>Freeze encoder on or off?</summary>
-          <div class="ans">Freeze ON is faster/stabler on small data. Freeze OFF can achieve higher accuracy with enough data/time.</div>
-        </details>
-        <details>
-          <summary>How do batch size, learning rate, epochs affect training?</summary>
-          <div class="ans">Higher LR learns faster but can diverge; larger batch needs more memory; more epochs can improve or overfit depending on validation trend.</div>
-        </details>
-        <details>
-          <summary>Monolingual vs multilingual models?</summary>
-          <div class="ans">Monolingual often wins on per-language accuracy; multilingual simplifies deployment across languages.</div>
-        </details>
-      </div>
+      <section id="interview" class="section">
+        <h2>Interview Q&A (Expanded By Default)</h2>
+        <p class="desc">All fields are opened by default; collapse manually if needed.</p>
+        <div class="qa">
+          <details open>
+            <summary>What is the difference between spaCy Doc / Token / Span?</summary>
+            <div class="ans">Doc is the full processed text object, Token is one atomic unit, Span is a contiguous slice of tokens used for entities, phrases, or sentence fragments.</div>
+          </details>
+          <details open>
+            <summary>How does spaCy NER training data look?</summary>
+            <div class="ans">Each sample includes raw text and entity tuples <code>(start_char, end_char, label)</code>. Offsets must exactly match the text boundaries to avoid noisy supervision.</div>
+          </details>
+          <details open>
+            <summary>How does BERT make a classification decision?</summary>
+            <div class="ans">Tokenizer creates IDs and masks, encoder builds contextual states, pooling compresses token states, classification head outputs logits, softmax normalizes scores, and argmax chooses the class.</div>
+          </details>
+          <details open>
+            <summary>What is zero-shot classification?</summary>
+            <div class="ans">The model predicts labels without direct supervised training on those exact classes by comparing text to label hypotheses.</div>
+          </details>
+          <details open>
+            <summary>Why use cosine similarity for embeddings?</summary>
+            <div class="ans">Cosine similarity focuses on vector direction rather than magnitude, which is effective when embeddings are normalized.</div>
+          </details>
+          <details open>
+            <summary>Freeze encoder on or off?</summary>
+            <div class="ans">Freeze ON reduces training cost and overfit risk for small datasets; Freeze OFF can improve task fit when enough data and compute are available.</div>
+          </details>
+          <details open>
+            <summary>How do batch size, learning rate, and epochs affect training?</summary>
+            <div class="ans">Learning rate controls update step size, batch size controls gradient stability/memory usage, and epochs control total passes over data; tune together using validation trends.</div>
+          </details>
+          <details open>
+            <summary>Monolingual vs multilingual models?</summary>
+            <div class="ans">Monolingual models often achieve stronger domain accuracy per language, while multilingual models simplify deployments across mixed-language data.</div>
+          </details>
+        </div>
+      </section>
     </section>
   </main>
 </body>
