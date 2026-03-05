@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIUse Docs</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap");
+    :root {
+      --bg: #f6f8f2;
+      --ink: #1d2a21;
+      --muted: #5e6a5e;
+      --line: #d8ddcb;
+      --accent: #0b7a75;
+      --card: #fff;
+      --shadow: 0 10px 24px rgba(28, 38, 27, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, #dff2ed 0, transparent 28%),
+        radial-gradient(circle at 95% 0%, #ffeacf 0, transparent 26%),
+        var(--bg);
+    }
+    .wrap { width: min(980px, 92vw); margin: 28px auto 60px; }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    p { margin: 0; color: var(--muted); }
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card { padding: 14px; }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0 0 10px; }
+    .card a {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--ink);
+      font-weight: 700;
+      background: #fff;
+    }
+    .card a:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AIUse Documentation</h1>
+      <p>Static docs landing page. Add new pages here as your project grows.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Model Explainer</h2>
+        <p>Detailed top-to-bottom walkthrough of spaCy NER, BERT-family classification, and training workflow.</p>
+        <a href="./model_explainer.html">Open Page</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

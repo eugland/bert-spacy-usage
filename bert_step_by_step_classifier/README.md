@@ -72,3 +72,4 @@ Open this file in your browser to see an interactive step-by-step explanation of
 
 For Git-hosted static serving (for example GitHub Pages with `/docs`), use:
 - `docs/model_explainer.html`
+- `docs/index.html` (docs landing page)
