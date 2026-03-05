@@ -186,6 +186,7 @@
         <a href="#spacy">spaCy NER Flow</a>
         <a href="#bert">BERT-family Flow</a>
         <a href="#training">Training Flow</a>
+        <a href="#e5-deep-dive">E5 Deep Dive</a>
         <a href="#interview">Interview Q&A</a>
       </div>
 
@@ -340,6 +341,63 @@ loss.backward()
 optimizer.step()</pre></article>
           <article class="card"><div class="row"><span class="idx i-c">6</span><h3 class="title">Validation Epoch</h3></div><p>Run model without gradients, collect val loss/accuracy.</p></article>
           <article class="card"><div class="row"><span class="idx i-ok">7</span><h3 class="title">Save Artifacts</h3></div><p>Persist model weights, tokenizer, and metadata under <code>trained_models/e5_classifier_*</code>.</p></article>
+        </div>
+      </section>
+
+      <section id="e5-deep-dive" class="section">
+        <h2>E5 Deep Dive (Your Current Setup)</h2>
+        <p class="desc">Concrete settings and math for your trainable E5 classification layer.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="row"><span class="idx i-a">A</span><h3 class="title">Architecture</h3></div>
+            <p>Backbone: <code>intfloat/multilingual-e5-small</code>. Head: dropout + linear layer on mean-pooled token embeddings.</p>
+            <pre class="code">outputs = encoder(input_ids, attention_mask)
+pooled = mean_pool(outputs.last_hidden_state, attention_mask)
+logits = Linear(Dropout(pooled))</pre>
+            <ul class="mini">
+              <li>Hidden size is 384, so classifier weights are <code>W in R^(num_labels x 384)</code>.</li>
+              <li>Loss is multiclass cross-entropy over logits.</li>
+              <li>Inference probabilities are <code>softmax(logits)</code>, prediction is <code>argmax</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="row"><span class="idx i-b">B</span><h3 class="title">Training Hyperparameters (defaults)</h3></div>
+            <ul class="mini">
+              <li>Epochs: <code>2</code></li>
+              <li>Batch size: <code>16</code></li>
+              <li>Learning rate (AdamW): <code>2e-5</code></li>
+              <li>Max length: <code>256</code></li>
+              <li>Validation split: <code>0.1</code> (10%)</li>
+              <li>Freeze encoder: optional; when ON, only the linear head is trainable</li>
+              <li>Train text prefix: <code>query: </code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="row"><span class="idx i-c">C</span><h3 class="title">Epochs vs Iterations (optimizer steps)</h3></div>
+            <ul class="mini">
+              <li><code>val_size = max(1, floor(N * 0.1))</code></li>
+              <li><code>train_size = N - val_size</code></li>
+              <li><code>steps_per_epoch = ceil(train_size / batch_size)</code></li>
+              <li><code>total_steps = epochs * steps_per_epoch</code></li>
+            </ul>
+            <p>Each step does: forward -> cross-entropy -> backprop -> AdamW update.</p>
+          </article>
+
+          <article class="card">
+            <div class="row"><span class="idx i-ok">D</span><h3 class="title">Your Current Labels / Topics</h3></div>
+            <p>Topic labels used by the zero-shot/E5 topic explorer defaults:</p>
+            <pre class="code">technology, business, sports, politics, health, science, entertainment</pre>
+            <p>Most recent trained E5 checkpoint labels (<code>trained_models/e5_classifier_20260305_011221</code>):</p>
+            <pre class="code">1, 2, 3, 4</pre>
+            <p>For trained mode, classes come from your CSV label column (automatically encoded to <code>label2id</code>).</p>
+          </article>
+
+          <article class="card">
+            <div class="row"><span class="idx i-a">E</span><h3 class="title">MLM vs Your Fine-tuning</h3></div>
+            <p>MLM (Masked Language Modeling) is pretraining. Your code does supervised sequence classification fine-tuning (CrossEntropy on class IDs), not MLM during app training.</p>
+          </article>
         </div>
       </section>
 
