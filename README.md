@@ -1,5 +1,7 @@
 # AIUse (Standalone)
 
+ https://eugland.github.io/bert-spacy-usage/
+ 
 This is a self-contained mini-project under `aiuse/`.
 It does **not** import from `dlpcode`.
 
