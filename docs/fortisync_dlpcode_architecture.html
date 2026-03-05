@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FortiSync DLPCode Architecture</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+    :root {
+      --bg: #f6f8f2;
+      --panel: #fff;
+      --ink: #1d2a21;
+      --muted: #586659;
+      --line: #d8ddcb;
+      --a: #0b7a75;
+      --b: #3a6fcf;
+      --c: #f18f01;
+      --ok: #2a9d57;
+      --shadow: 0 10px 24px rgba(28, 38, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, #dcf1eb 0, transparent 28%),
+        radial-gradient(circle at 97% 0%, #ffe9c9 0, transparent 24%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .layout {
+      width: min(1220px, 95vw);
+      margin: 22px auto 50px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .leftnav {
+      position: sticky;
+      top: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .brand { margin: 0 0 12px; font-size: 1.05rem; }
+    .leftnav a {
+      display: block;
+      text-decoration: none;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--ink);
+      border: 1px solid transparent;
+      background: #f8fbf8;
+      font-weight: 600;
+    }
+    .leftnav a:hover { border-color: #9abca8; background: #eff7ef; }
+    .navgroup {
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    .navgroup h2 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .hero, .section, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero { padding: 22px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    .sub { margin: 0; color: var(--muted); max-width: 92ch; }
+    .maincol { min-width: 0; }
+    .section { margin-top: 14px; padding: 16px; }
+    .section h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .desc { margin: 0 0 12px; color: var(--muted); }
+
+    .diagram {
+      margin: 0;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #2b3631;
+      background: #121916;
+      color: #d8f4e5;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .cards {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .card { padding: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: #f7fbf5;
+    }
+    .a { color: var(--a); }
+    .b { color: var(--b); }
+    .c { color: var(--c); }
+    .ok { color: var(--ok); }
+    .code {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #141b18;
+      color: #d5f0e2;
+      border: 1px solid #2c3a35;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    li { margin: 6px 0; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; width: min(1080px, 94vw); }
+      .leftnav { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <aside class="leftnav" aria-label="Page navigation">
+      <h2 class="brand">DLPCode Architecture</h2>
+      <a href="./index.html">Docs Home</a>
+      <div class="navgroup">
+        <h2>Sections</h2>
+        <a href="#diagram">System Diagram</a>
+        <a href="#runtime">Runtime Components</a>
+        <a href="#flow">Execution Flows</a>
+        <a href="#notes">Key Notes</a>
+      </div>
+    </aside>
+
+    <section class="maincol">
+      <section class="hero">
+        <h1>FortiSync DLPCode Architecture</h1>
+        <p class="sub">
+          Architecture summary for <code>C:\Users\eugen\dev\fortisync\dlpcode</code>, based on entrypoints and module wiring in
+          <code>app.py</code>, <code>event_listener.py</code>, <code>ap_scheduler.py</code>, <code>huey_worker/*</code>, and <code>workflow/*</code>.
+        </p>
+      </section>
+
+      <section id="diagram" class="section">
+        <h2>System Diagram</h2>
+        <p class="desc">High-level runtime topology and data flow.</p>
+<pre class="diagram">                   +--------------------------+
+Users / GUI -----> | app.py (Flask + Cheroot)| <----- Local-only API (127.0.0.1:8088)
+HTTPS :443         |  many /api/v1,/api/v2   |
+HTTP :80 redirect  +------------+-------------+
+                                 |
+                                 v
+                 +---------------+----------------+
+                 | flask_module/* controllers     |
+                 | service/* business logic        |
+                 +---------------+----------------+
+                                 |
+                       +---------+---------+
+                       |                   |
+                       v                   v
+               PostgreSQL             Redis
+            (domain_model/*)   (queues, streams, cache)
+                                         |
+                          +--------------+--------------+
+                          |                             |
+                          v                             v
+             event_listener.py                 workflow_engine.py
+       (task/report/incidents/system)     (consume workflow_events,
+             queue orchestrator)           evaluate conditions,
+                                           enqueue action chain)
+                          |                             |
+                          +--------------+--------------+
+                                         v
+                                Huey Workers
+            (analyze_worker, dispatch/doing_download, report/incidents,
+             ddr_* workers, policy engine, workflow_actions)
+                                         |
+                                         v
+                          connectors/storage/file pipeline
+                     (connector/*, storage/*, file_analyzer/*)
+
+Background Jobs:
+  ap_scheduler.py   -> schedule checks, cleanup, timeout/process health
+  system_monitor.py -> CPU/memory/disk monitoring -> workflow events
+  system_event_monitor.py -> retention cleanup</pre>
+      </section>
+
+      <section id="runtime" class="section">
+        <h2>Runtime Components</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="tag a">Ingress Layer</span>
+            <h3>API servers</h3>
+            <p><code>app.py</code> hosts primary HTTPS API and static frontend, with HTTP redirect via <code>app_http.py</code> and local service API via <code>app_local.py</code>.</p>
+          </article>
+          <article class="card">
+            <span class="tag b">Domain + Service</span>
+            <h3>Application core</h3>
+            <p><code>flask_module/*</code> maps endpoints to <code>service/*</code>, while <code>domain_model/*</code> captures persistence models and queue event types.</p>
+          </article>
+          <article class="card">
+            <span class="tag c">Async Execution</span>
+            <h3>Task orchestration</h3>
+            <p><code>event_listener.py</code> consumes queue events and dispatches scan/report/incidents work into Huey workers and task management services.</p>
+          </article>
+          <article class="card">
+            <span class="tag ok">Infra</span>
+            <h3>Redis + PostgreSQL</h3>
+            <p><code>util/db.py</code> provides SQLAlchemy sessions and Redis clients used by API, schedulers, monitors, and workers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="flow" class="section">
+        <h2>Execution Flows</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>1. Scan flow</h3>
+            <ul>
+              <li><code>ap_scheduler.py</code> adds <code>TriggerScanEvent</code> based on policy schedule.</li>
+              <li><code>event_listener.py</code> dequeues events and starts scan through <code>TaskManagementService</code> and <code>ConnectorService</code>.</li>
+              <li>Connector and worker pipeline process files via download, analyze, and policy engines.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>2. Report/incidents flow</h3>
+            <ul>
+              <li>Report and incidents events are pulled by dedicated listener loops.</li>
+              <li>Listener enqueues Huey tasks: <code>generate_report_worker</code> and <code>generate_incidents_worker</code>.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>3. Workflow automation flow</h3>
+            <ul>
+              <li><code>workflow_event_publisher.publish_event()</code> pushes events into Redis stream <code>workflow_events</code>.</li>
+              <li><code>workflow_engine.py</code> consumes stream messages, matches workflows, evaluates conditions, and chains actions.</li>
+              <li><code>workflow_action_executor.py</code> runs action chain asynchronously in <code>workflow_actions</code> Huey queue.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>4. Monitoring flow</h3>
+            <ul>
+              <li><code>system_monitor.py</code> samples CPU/memory/disk and stores rolling metric history in Redis.</li>
+              <li>When thresholds and durations match, it publishes workflow trigger events.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes" class="section">
+        <h2>Key Notes</h2>
+        <ul>
+          <li>Bootstrap path in <code>README.md</code> aligns with architecture: start Huey consumers, run scheduler, run monitors, then send tasks.</li>
+          <li>The API surface is broad and modular, registered as many Flask blueprints in <code>app.py</code>.</li>
+          <li>Redis is multi-purpose: queue transport, stream-based event bus, transient status/result hashes, and monitor metric buffers.</li>
+          <li>PostgreSQL is the state source for policies, histories, trackers, reports, workflows, and incidents models.</li>
+        </ul>
+        <pre class="code">Quick run sequence (from repository scripts/docs):
+1) ./luanch_huey_worker.sh
+2) python3 ap_scheduler.py
+3) python3 system_monitor.py  (and/or system_event_monitor.py)
+4) python3 app.py</pre>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
