@@ -1,0 +1,116 @@
+{
+	"Sensitivity": {
+		"Public": {
+            "description": "Information that is intended for public consumption and poses no risk to the organization or individuals if disclosed.",
+            "order": 1
+        },
+		"Internal": {
+            "description": "Information that is not intended for public disclosure but is not considered sensitive. It is generally shared within the organization or with trusted partners.",
+            "order": 2
+        },
+		"Confidential": {
+            "description": "Sensitive information that could cause harm to the organization, its customers, or its employees if disclosed without authorization. Access is typically restricted to certain personnel or departments.",
+            "order": 3
+        },
+		"Restricted": {
+            "description": "The most sensitive level of information, accessible only to explicitly authorized personnel. Unauthorized access or disclosure could lead to significant legal, financial, or operational consequences.",
+            "order": 4
+        }
+	},
+	"Protection Framework": {		
+		"PCI_DSS": {
+            "description": "PCI DSS is a global standard that protects cardholder data, such as credit and debit card information.",
+            "order": 9999
+        },		
+		"GDPR": {
+            "description": "GDPR governs the collection, storage, and processing of personal data of EU residents.",
+            "order": 9999
+        },
+		"CCPA": {
+            "description": "CCPA provides California residents with rights regarding the collection, use, and sharing of their personal information.",
+            "order": 9999
+        },
+		"GLBA": {
+            "description": "GLBA requires financial institutions to protect the privacy of customers’ non-public personal information.",
+            "order": 9999
+        },
+		"HIPAA": {
+            "description": "Health Insurance Portability and Accountability Act - Protects health information.",
+            "order": 9999
+        },
+		"FISMA": {
+            "description": "FISMA mandates federal agencies and their contractors to safeguard sensitive government information.",
+            "order": 9999
+        },
+		"FERPA": {
+            "description": "FERPA protects the privacy of student education records.",
+            "order": 9999
+        },
+		"PIPEDA": {
+            "description": "PIPEDA governs the handling of personal information by private sector organizations in Canada",
+            "order": 9999
+        },
+		"SOX": {
+            "description": "SOX requires organizations, particularly publicly traded companies, to protect financial data to prevent fraud.",
+            "order": 9999
+        },
+		"APPs": {
+            "description": "APPs regulate how organizations handle personal information in Australia.",
+            "order": 9999
+        },
+		"NIST 800-53 and NIST 800-171": {
+            "description": "NIST Special Publication 800-53 and 800-171 provide guidelines for protecting controlled unclassified information (CUI) and sensitive government data.",
+            "order": 9999
+        },
+		"LGPD": {
+            "description": "LGPD is the Brazilian data protection regulation similar to GDPR.",
+            "order": 9999
+        },
+		"DPA": {
+            "description": "The UK DPA, which is aligned with GDPR, governs data protection for personal data within the UK.",
+            "order": 9999
+        },
+		"CSL": {
+            "description": "The CSL regulates the storage, handling, and transfer of data, particularly personal data, within China.",
+            "order": 9999
+        },
+		"APPI": {
+            "description": "APPI governs the use and protection of personal data in Japan.",
+            "order": 9999
+        },
+        "CIS": {
+            "description": "CIS benchmarks are security configuration guidelines to protect IT systems and infrastructure against cyber threats.",
+            "order": 9999
+        }
+	},
+	"Data Classification": {
+        "Personal": {
+            "description": "Information that identifies or can be used to identify an individual, either on its own or in combination with other data. This includes basic identifiers and contact details, government-issued identifiers, personal addresses, and people-related records such as resumes and HR documents.",
+            "order": 1
+		},
+        "Healthcare": {
+            "description": "Information related to an individual’s health condition, medical services, diagnosis and treatment, and healthcare insurance or claims. Typical examples include clinical records, prescriptions and medication records, lab or diagnostic reports, consent forms and patient communications, and billing or claims documents.",
+            "order": 2
+        },
+		"Financial": {
+            "description": "Information related to financial accounts, payments, transactions, taxation, and payroll for individuals or organizations. Typical examples include payment card data, bank account details, invoices and receipts, transaction records, tax documents, and compensation or payroll materials.",
+            "order": 3
+        },
+        "Employee Data": {
+            "description": "Information and documentation related to employees, including recruitment and hiring records, compensation and benefits, performance reviews, and other employment records and documentation.",
+            "order": 4
+        },
+		"Credentials & Secrets": {
+            "description": "Any sensitive authentication material or secret that can be used to access systems, data, or accounts. This category includes passwords, API keys, access tokens, private keys and certificates, secrets stored in configuration systems, credentials embedded in connection strings, and recovery or multi-factor authentication backup data.",
+            "order": 5
+        },
+		"Legal & Business": {
+            "description": "High-value business information and intellectual property that is sensitive to disclosure and critical to competitive advantage. This includes contracts and legal documents, strategic plans and forecasts, merger or acquisition materials, and customer and commercial information.",
+            "order": 6
+        },
+        "Engineering Assets": {
+            "description": "Technical assets and operational information used to run, secure, and manage IT environments. This includes source code, system and application configurations, infrastructure and network documentation, operational and audit logs, architecture and deployment materials, and identity and access management artifacts such as roles, groups, and permission mappings.",
+            "order": 7
+        }
+	}
+}

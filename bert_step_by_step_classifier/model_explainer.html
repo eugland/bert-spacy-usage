@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Explainer: spaCy + BERT-family</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+    :root {
+      --bg: #f7f8f3;
+      --panel: #ffffff;
+      --ink: #1f2a1f;
+      --muted: #5c665c;
+      --line: #d7dbc9;
+      --accent-a: #0d7a6d;
+      --accent-b: #f18f01;
+      --accent-c: #4361ee;
+      --ok: #2b9348;
+      --shadow: 0 10px 24px rgba(20, 28, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 20%, #d8eee8 0%, transparent 36%),
+        radial-gradient(circle at 90% 8%, #ffe7bf 0%, transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .wrap {
+      width: min(1100px, 92vw);
+      margin: 30px auto 60px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #ffffff 0%, #f2f5ea 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      letter-spacing: 0.2px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 75ch;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      border-color: transparent;
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-c));
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .stepbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .step-pill {
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      background: #fff;
+    }
+
+    .step-pill.active {
+      border-color: var(--accent-b);
+      background: #fff4df;
+      font-weight: 700;
+    }
+
+    .kbd {
+      font-family: "IBM Plex Mono", monospace;
+      background: #edf0e6;
+      border: 1px solid #dde2cf;
+      border-radius: 7px;
+      padding: 1px 7px;
+      font-size: 0.85rem;
+    }
+
+    .content {
+      line-height: 1.5;
+      min-height: 160px;
+    }
+
+    .content ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn:hover { border-color: #b8c5a6; }
+
+    .code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      background: #151b18;
+      color: #d7f2e4;
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 200px;
+      border: 1px solid #2d3a35;
+    }
+
+    .legend {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .d1 { background: var(--accent-a); }
+    .d2 { background: var(--accent-b); }
+    .d3 { background: var(--accent-c); }
+    .d4 { background: var(--ok); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>How Your Two Models Work</h1>
+      <p class="sub">
+        This page explains the exact flow for your <strong>spaCy NER model</strong> and your
+        <strong>BERT-family classifier</strong> (local E5-based classifier / zero-shot style flows).
+        Switch model tabs and click through steps.
+      </p>
+      <div class="tabs">
+        <button class="tab-btn active" data-model="spacy">spaCy NER</button>
+        <button class="tab-btn" data-model="bert">BERT-family Classification</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2 id="modelTitle">spaCy NER</h2>
+        <div id="stepbar" class="stepbar"></div>
+        <div id="stepContent" class="content"></div>
+        <div class="actions">
+          <button id="prevBtn" class="btn">Previous</button>
+          <button id="nextBtn" class="btn">Next</button>
+          <button id="resetBtn" class="btn">Reset</button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Execution View</h2>
+        <div id="codeView" class="code"></div>
+        <div class="legend">
+          <span><i class="dot d1"></i>Input + tokenization</span>
+          <span><i class="dot d2"></i>Feature/vector stage</span>
+          <span><i class="dot d3"></i>Scoring stage</span>
+          <span><i class="dot d4"></i>Final output</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const flows = {
+      spacy: {
+        title: "spaCy NER",
+        steps: [
+          {
+            name: "Input Text",
+            body: "You pass raw text into <span class='kbd'>nlp(text)</span>. spaCy creates a <span class='kbd'>Doc</span> object.",
+            code: `text = "John visited City Hospital."
+doc = nlp(text)`
+          },
+          {
+            name: "Tokenization",
+            body: "spaCy tokenizer splits text into tokens and keeps character offsets for each token.",
+            code: `for t in doc:
+    print(t.i, t.text, t.idx)`
+          },
+          {
+            name: "tok2vec",
+            body: "The <span class='kbd'>tok2vec</span> component builds contextual token vectors from lexical features and surrounding words.",
+            code: `# internal pipeline stage
+# token vectors = tok2vec(doc)`
+          },
+          {
+            name: "NER Decoder",
+            body: "Transition-based NER scores actions to start/continue/end entity spans and assigns entity labels.",
+            code: `# internal transition steps
+# predict BILUO-like entity actions`
+          },
+          {
+            name: "Entity Output",
+            body: "Detected entities are stored in <span class='kbd'>doc.ents</span> with text, label, and offsets.",
+            code: `for ent in doc.ents:
+    print(ent.text, ent.label_, ent.start_char, ent.end_char)`
+          }
+        ]
+      },
+      bert: {
+        title: "BERT-family Classification",
+        steps: [
+          {
+            name: "Input + Encode",
+            body: "Text is tokenized with attention mask and converted to IDs for the encoder.",
+            code: `encoded = tokenizer(
+    text,
+    return_tensors="pt",
+    truncation=True,
+    max_length=512
+)`
+          },
+          {
+            name: "Transformer Encoder",
+            body: "BERT-family backbone (DistilBERT / E5-style encoder) builds contextual hidden states for all tokens.",
+            code: `outputs = encoder(
+    input_ids=encoded["input_ids"],
+    attention_mask=encoded["attention_mask"]
+)`
+          },
+          {
+            name: "Pooling / Representation",
+            body: "For classifier mode, pooled text representation is created (masked mean pooling in your local classifier).",
+            code: `hidden = outputs.last_hidden_state
+pooled = mean_pool(hidden, attention_mask)`
+          },
+          {
+            name: "Classification Head",
+            body: "A linear layer maps pooled vector to class logits. Softmax gives class probabilities.",
+            code: `logits = classifier(pooled)
+probs = softmax(logits)`
+          },
+          {
+            name: "Final Decision",
+            body: "Highest probability class is returned and mapped to readable label.",
+            code: `pred_idx = probs.argmax()
+label = id2label[pred_idx]`
+          }
+        ]
+      }
+    };
+
+    let model = "spacy";
+    let step = 0;
+
+    const modelTitle = document.getElementById("modelTitle");
+    const stepbar = document.getElementById("stepbar");
+    const stepContent = document.getElementById("stepContent");
+    const codeView = document.getElementById("codeView");
+
+    function render() {
+      const flow = flows[model];
+      modelTitle.textContent = flow.title;
+
+      stepbar.innerHTML = flow.steps.map((s, i) =>
+        `<span class="step-pill ${i === step ? "active" : ""}">${i + 1}. ${s.name}</span>`
+      ).join("");
+
+      const curr = flow.steps[step];
+      stepContent.innerHTML = `<p>${curr.body}</p>`;
+      codeView.textContent = curr.code;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.model === model);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        model = btn.dataset.model;
+        step = 0;
+        render();
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      step = Math.max(0, step - 1);
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      step = Math.min(flows[model].steps.length - 1, step + 1);
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      step = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+	"compliance_list": [{
+			"compliance_name": "PII",
+			"description": "PII compliance refers to the adherence to laws, regulations, and guidelines that govern the handling, storage, and use of Personally Identifiable Information (PII). PII is any data that could potentially identify a specific individual. This can include direct identifiers like names and social security numbers, as well as indirect identifiers when combined can lead to the identification of a person, such as race, birthdate, or address.",
+			"match_method": "model",
+			"model_floder": "/data/models/pii",
+			"ml_classification": {
+				"10000": [],
+				"20000": [],
+				"30000": [],
+				"40000": [],
+				"50000": [],
+				"60000": []
+			}
+		},
+		{
+			"compliance_name": "PCI",
+			"description": "PCI (Payment Card Industry) compliance refers to the adherence to a set of security standards designed to ensure that all companies that accept, process, store, or transmit credit card information maintain a secure environment. These standards are known as the Payment Card Industry Data Security Standard (PCI DSS).",
+			"match_method": "model",
+			"model_floder": "/data/models/pci",
+			"ml_classification": {
+				"10000": ["10001", "10003", "10005"],
+				"20000": ["20003"]
+			}
+		},
+		{
+			"compliance_name": "PHI",
+			"description": "PHI (Protected Health Information) compliance refers to the adherence to regulations and guidelines designed to safeguard individuals' sensitive health information. The primary regulation governing PHI in the United States is the Health Insurance Portability and Accountability Act (HIPAA).",
+			"match_method": "model",
+			"model_floder": "/data/models/phi",
+			"ml_classification": {
+				"20000": ["20001", "20002", "20003", "20004","20005","20006"]
+			}
+		}
+	]
+}

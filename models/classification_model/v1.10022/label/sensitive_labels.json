@@ -1,0 +1,39 @@
+{
+    "sensitive_data":[
+        "Confidential",
+        "Highly Confidential",
+        "Restricted",
+        "APPI",
+        "APPs",
+        "CCPA",
+        "CSL",
+        "DPA",
+        "FERPA",
+        "FISMA",
+        "GDPR",
+        "GLBA",
+        "HIPAA",
+        "LGPD",
+        "NIST 800-53 and NIST 800-171",
+        "PCI_DSS",
+        "PIPEDA",
+        "SOX"
+    ],
+    "compliance_data": [
+        "APPI",
+        "APPs",
+        "CCPA",
+        "CSL",
+        "DPA",
+        "FERPA",
+        "FISMA",
+        "GDPR",
+        "GLBA",
+        "HIPAA",
+        "LGPD",
+        "NIST 800-53 and NIST 800-171",
+        "PCI_DSS",
+        "PIPEDA",
+        "SOX"
+    ]
+}

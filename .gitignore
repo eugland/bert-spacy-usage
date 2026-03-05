@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+.venv/
+.venv310/
+venv/
+env/
+ENV/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Logs / runtime
+*.log
+*.pid
+*.seed
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local app artifacts
+identifier.sqlite
+output/
+bert_step_by_step_classifier/visualizations/
+bert_step_by_step_classifier/trained_models/
+
+# Model binaries / large artifacts
+models/**/model.pth
+models/**/model.pt
+models/**/model.safetensors
+models/**/vocab/vectors
+models/**/*.db
+models/**/*.db.bak
+*.ckpt
+*.bin
